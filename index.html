@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>라티튜드 자산운용 | 신뢰를 설계하는 투자 파트너</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#0A1626;
+    --navy-800:#0F2136;
+    --navy-700:#16304C;
+    --navy-600:#1E3E60;
+    --gold:#C6A15B;
+    --gold-bright:#E4C989;
+    --paper:#F4F1E8;
+    --paper-dim:#DCD7C8;
+    --ink:#161C26;
+    --slate:#7C8698;
+    --green:#5C8F6E;
+    --red:#B15C4A;
+    --line:rgba(196,161,91,0.22);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{text-decoration:none;color:inherit;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  img,svg{display:block;}
+
+  /* ---------- focus ---------- */
+  a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:2px;
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(10,22,38,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    height:76px;color:var(--paper);
+  }
+  .logo{
+    display:flex;align-items:center;gap:10px;
+    font-family:'Fraunces',serif;font-weight:700;font-size:20px;color:var(--paper);
+  }
+  .logo .mark{
+    width:30px;height:30px;border:1.5px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'IBM Plex Mono';font-size:12px;color:var(--gold);
+    transform:rotate(45deg);
+  }
+  .logo .mark span{transform:rotate(-45deg);}
+  nav.links{display:flex;gap:36px;font-size:14.5px;color:#C7CEDA;}
+  nav.links a{position:relative;padding:4px 0;transition:color .2s;}
+  nav.links a:hover{color:var(--gold-bright);}
+  .cta-btn{
+    font-size:14px;font-weight:600;color:var(--navy-950);
+    background:var(--gold);
+    padding:11px 22px;border:none;border-radius:2px;cursor:pointer;
+    transition:background .2s, transform .2s;
+    letter-spacing:0.01em;
+  }
+  .cta-btn:hover{background:var(--gold-bright);transform:translateY(-1px);}
+  .cta-ghost{
+    font-size:14px;font-weight:600;color:var(--paper);
+    background:transparent;border:1px solid rgba(244,241,232,0.35);
+    padding:10px 21px;border-radius:2px;cursor:pointer;
+  }
+  .menu-btn{display:none;background:none;border:none;color:var(--paper);font-size:24px;cursor:pointer;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:linear-gradient(180deg,var(--navy-950) 0%, var(--navy-800) 100%);
+    color:var(--paper);position:relative;
+    padding:96px 0 0;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:center;
+    padding-bottom:80px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono';font-size:12.5px;color:var(--gold-bright);
+    letter-spacing:0.14em;text-transform:uppercase;margin-bottom:22px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:'';width:26px;height:1px;background:var(--gold);}
+  .hero h1{
+    font-size:52px;line-height:1.14;color:var(--paper);margin-bottom:24px;
+    max-width:560px;
+  }
+  .hero h1 em{color:var(--gold-bright);font-style:normal;}
+  .hero p.lead{
+    font-size:17px;line-height:1.75;color:#B9C2D1;max-width:460px;margin-bottom:36px;
+  }
+  .hero-actions{display:flex;gap:14px;margin-bottom:56px;}
+  .hero-stats{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    border-top:1px solid var(--line);padding-top:28px;max-width:520px;
+  }
+  .hero-stats div{padding-right:20px;}
+  .hero-stats .num{
+    font-family:'IBM Plex Mono';font-size:26px;color:var(--gold-bright);font-weight:600;
+  }
+  .hero-stats .label{font-size:12.5px;color:var(--slate);margin-top:6px;}
+
+  /* hero visual: index panel */
+  .index-panel{
+    background:var(--navy-700);border:1px solid var(--line);border-radius:3px;
+    padding:26px 26px 20px;box-shadow:0 30px 60px -20px rgba(0,0,0,0.5);
+  }
+  .index-panel .ip-head{
+    display:flex;justify-content:space-between;align-items:baseline;
+    border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px;
+  }
+  .index-panel .ip-head span:first-child{font-family:'IBM Plex Mono';font-size:12px;color:var(--slate);letter-spacing:0.08em;}
+  .index-panel .ip-head span:last-child{font-family:'IBM Plex Mono';font-size:12px;color:var(--slate);}
+  .idx-row{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:13px 0;border-bottom:1px solid rgba(196,161,91,0.12);
+    font-family:'IBM Plex Mono';font-size:14px;
+  }
+  .idx-row:last-child{border-bottom:none;}
+  .idx-row .name{color:#DCE2EC;}
+  .idx-row .chg.up{color:var(--green);}
+  .idx-row .chg.down{color:var(--red);}
+  .idx-row .bar{width:64px;height:4px;background:rgba(255,255,255,0.08);position:relative;border-radius:2px;overflow:hidden;margin-left:12px;}
+  .idx-row .bar i{position:absolute;top:0;bottom:0;left:0;border-radius:2px;}
+  .idx-row .bar i.up{background:var(--green);}
+  .idx-row .bar i.down{background:var(--red);}
+
+  /* ---------- ticker signature ---------- */
+  .ticker-wrap{
+    background:var(--navy-950);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    overflow:hidden;position:relative;
+  }
+  .ticker-wrap::before,.ticker-wrap::after{
+    content:'';position:absolute;top:0;bottom:0;width:70px;z-index:2;pointer-events:none;
+  }
+  .ticker-wrap::before{left:0;background:linear-gradient(90deg,var(--navy-950), transparent);}
+  .ticker-wrap::after{right:0;background:linear-gradient(270deg,var(--navy-950), transparent);}
+  .ticker-track{
+    display:flex;white-space:nowrap;width:max-content;
+    animation:scrollTicker 38s linear infinite;
+    padding:13px 0;
+  }
+  @keyframes scrollTicker{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+  .tick-item{
+    font-family:'IBM Plex Mono';font-size:13px;color:#9FAAC0;
+    display:flex;align-items:center;gap:8px;padding:0 26px;border-right:1px solid var(--line);
+  }
+  .tick-item .t-name{color:#DCE2EC;font-weight:500;}
+  .tick-item .up{color:var(--green);}
+  .tick-item .down{color:var(--red);}
+  @media (prefers-reduced-motion: reduce){
+    .ticker-track{animation:none;}
+  }
+
+  /* ---------- section shared ---------- */
+  section{padding:104px 0;}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head .eyebrow{color:var(--gold);}
+  .section-head .eyebrow::before{background:var(--gold);}
+  .section-head h2{font-size:36px;color:var(--ink);line-height:1.25;}
+  .section-head p{font-size:15.5px;color:var(--slate);margin-top:16px;line-height:1.7;}
+  .light-eyebrow{color:var(--gold);}
+
+  /* ---------- 회사소개 ---------- */
+  .about{background:var(--paper);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;}
+  .about-copy p{font-size:15.5px;line-height:1.85;color:#3C4552;margin-bottom:18px;}
+  .about-copy .sig{
+    margin-top:28px;padding-top:20px;border-top:1px solid var(--paper-dim);
+    font-family:'Fraunces';font-style:italic;font-size:15px;color:var(--navy-700);
+  }
+  .about-grid-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--paper-dim);}
+  .stat-box{background:var(--paper);padding:34px 28px;}
+  .stat-box .num{font-family:'IBM Plex Mono';font-size:34px;font-weight:600;color:var(--navy-800);}
+  .stat-box .num span{color:var(--gold);}
+  .stat-box .label{font-size:13.5px;color:var(--slate);margin-top:10px;}
+
+  /* ---------- 서비스 ---------- */
+  .services{background:var(--navy-950);color:var(--paper);}
+  .services .section-head h2{color:var(--paper);}
+  .services .section-head p{color:#A9B2C3;}
+  .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .svc-card{background:var(--navy-950);padding:38px 28px;transition:background .25s;}
+  .svc-card:hover{background:var(--navy-800);}
+  .svc-card .idx{font-family:'IBM Plex Mono';font-size:12px;color:var(--gold);margin-bottom:22px;}
+  .svc-card h3{font-size:19px;color:var(--paper);margin-bottom:12px;font-weight:600;}
+  .svc-card p{font-size:13.8px;line-height:1.7;color:#9FAAC0;}
+
+  /* ---------- 실적/포트폴리오 ---------- */
+  .performance{background:var(--paper);}
+  .perf-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:64px;}
+  .perf-table{width:100%;border-collapse:collapse;}
+  .perf-table th{
+    text-align:left;font-family:'IBM Plex Mono';font-size:11.5px;letter-spacing:0.06em;
+    color:var(--slate);text-transform:uppercase;padding-bottom:14px;border-bottom:1px solid var(--paper-dim);
+  }
+  .perf-table td{
+    padding:16px 0;border-bottom:1px solid var(--paper-dim);font-size:14.5px;
+  }
+  .perf-table td.yr{font-family:'IBM Plex Mono';color:var(--slate);}
+  .perf-table td.ret{font-family:'IBM Plex Mono';font-weight:600;}
+  .perf-table td.ret.up{color:var(--green);}
+  .perf-table .bench{color:var(--slate);font-family:'IBM Plex Mono';font-size:13.5px;}
+  .disclaimer-note{font-size:12px;color:var(--slate);margin-top:18px;line-height:1.6;}
+
+  .alloc h3{font-size:16px;margin-bottom:22px;font-weight:600;color:var(--ink);}
+  .alloc-row{margin-bottom:20px;}
+  .alloc-row .top{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:8px;}
+  .alloc-row .top .pct{font-family:'IBM Plex Mono';color:var(--navy-700);font-weight:600;}
+  .alloc-bar{height:8px;background:var(--paper-dim);border-radius:1px;overflow:hidden;}
+  .alloc-bar i{display:block;height:100%;background:var(--navy-700);border-radius:1px;}
+  .alloc-bar i.gold{background:var(--gold);}
+
+  /* ---------- 문의 ---------- */
+  .contact{background:var(--navy-800);color:var(--paper);}
+  .contact .section-head h2{color:var(--paper);}
+  .contact .section-head p{color:#A9B2C3;}
+  .contact-grid{display:grid;grid-template-columns:0.8fr 1.2fr;gap:70px;}
+  .contact-info .info-row{
+    display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);
+  }
+  .contact-info .info-row .k{font-family:'IBM Plex Mono';font-size:11.5px;color:var(--gold);letter-spacing:0.05em;text-transform:uppercase;width:76px;flex-shrink:0;padding-top:2px;}
+  .contact-info .info-row .v{font-size:14.5px;color:#DCE2EC;line-height:1.6;}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  form .full{grid-column:1 / -1;}
+  label{display:block;font-size:12.5px;color:#A9B2C3;margin-bottom:8px;letter-spacing:0.02em;}
+  input,select,textarea{
+    width:100%;background:var(--navy-700);border:1px solid var(--line);color:var(--paper);
+    padding:13px 14px;font-size:14.5px;font-family:'Inter';border-radius:2px;
+  }
+  input::placeholder,textarea::placeholder{color:#6E7A8F;}
+  textarea{resize:vertical;min-height:100px;}
+  select{appearance:none;cursor:pointer;}
+  .submit-row{grid-column:1/-1;display:flex;align-items:center;gap:18px;margin-top:6px;}
+  .form-note{font-size:12px;color:#7C8698;}
+  #formMsg{font-size:13.5px;color:var(--gold-bright);display:none;margin-top:14px;}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--navy-950);color:#8492A6;padding:52px 0 34px;border-top:1px solid var(--line);}
+  .foot-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:24px;margin-bottom:34px;}
+  .foot-top .logo{color:var(--paper);}
+  .foot-links{display:flex;gap:28px;font-size:13.5px;}
+  .foot-legal{font-size:11.5px;line-height:1.8;color:#5C6779;border-top:1px solid var(--line);padding-top:24px;}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    nav.links{display:none;}
+    .menu-btn{display:block;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:38px;}
+    .about-grid, .perf-grid, .contact-grid{grid-template-columns:1fr;}
+    .svc-grid{grid-template-columns:1fr 1fr;}
+    form{grid-template-columns:1fr;}
+    .wrap{padding:0 22px;}
+    section{padding:72px 0;}
+  }
+  @media (max-width:520px){
+    .svc-grid{grid-template-columns:1fr;}
+    .hero-stats{grid-template-columns:1fr;gap:16px;}
+    .section-head h2{font-size:28px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo"><span class="mark"><span>L</span></span>라티튜드 자산운용</div>
+    <nav class="links">
+      <a href="#about">회사소개</a>
+      <a href="#services">서비스</a>
+      <a href="#performance">실적·포트폴리오</a>
+      <a href="#contact">상담문의</a>
+    </nav>
+    <div style="display:flex;gap:10px;">
+      <a href="#contact" class="cta-btn">상담 신청</a>
+    </div>
+    <button class="menu-btn" aria-label="메뉴 열기">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">SINCE 2016 · 전문 투자자문 · 자산운용</div>
+      <h1>숫자 뒤에 있는<br><em>판단</em>을 설계합니다.</h1>
+      <p class="lead">라티튜드는 데이터와 현장 리서치를 결합해 흔들리지 않는 투자 기준을 만듭니다. 시장의 소음이 아니라, 검증된 구조 위에서 자산을 운용합니다.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="cta-btn">투자 상담 신청하기</a>
+        <a href="#performance" class="cta-ghost">운용 실적 보기</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="num">2,480<span style="font-size:15px;">억</span></div><div class="label">운용자산 규모(AUM)</div></div>
+        <div><div class="num">312<span style="font-size:15px;">사</span></div><div class="label">기관·법인 고객</div></div>
+        <div><div class="num">9<span style="font-size:15px;">년</span></div><div class="label">평균 트랙레코드</div></div>
+      </div>
+    </div>
+    <div class="index-panel">
+      <div class="ip-head"><span>실시간 시장 현황</span><span id="clock">–</span></div>
+      <div class="idx-row"><span class="name">KOSPI</span><span class="chg up">+1.24%</span><div class="bar"><i class="up" style="width:62%"></i></div></div>
+      <div class="idx-row"><span class="name">KOSDAQ</span><span class="chg down">-0.38%</span><div class="bar"><i class="down" style="width:38%"></i></div></div>
+      <div class="idx-row"><span class="name">S&P500</span><span class="chg up">+0.71%</span><div class="bar"><i class="up" style="width:71%"></i></div></div>
+      <div class="idx-row"><span class="name">USD/KRW</span><span class="chg down">-0.12%</span><div class="bar"><i class="down" style="width:12%"></i></div></div>
+      <div class="idx-row"><span class="name">국고채 3Y</span><span class="chg up">+0.05%</span><div class="bar"><i class="up" style="width:5%"></i></div></div>
+    </div>
+  </div>
+
+  <div class="ticker-wrap">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow light-eyebrow">ABOUT</div>
+      <h2>원칙 위에서 움직이는<br>투자 파트너</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-copy">
+        <p>라티튜드 자산운용은 개인의 감이 아닌 구조화된 리서치 프로세스로 투자 판단을 내립니다. 매크로 분석, 산업 리서치, 정량 모델을 하나의 의사결정 체계로 통합해 시장 변동성 속에서도 일관된 기준을 유지합니다.</p>
+        <p>고객마다 다른 자금 성격과 목표 수익률, 감내 가능한 손실 범위를 먼저 파악하고, 그에 맞는 자산배분 구조를 설계합니다. 단기 수익률보다 장기적으로 재현 가능한 성과를 우선합니다.</p>
+        <div class="sig">"수익률은 결과이고, 원칙은 과정입니다."</div>
+      </div>
+      <div class="about-grid-stats">
+        <div class="stat-box"><div class="num">2016<span>-</span></div><div class="label">설립연도</div></div>
+        <div class="stat-box"><div class="num">18<span>명</span></div><div class="label">리서치 전문 인력</div></div>
+        <div class="stat-box"><div class="num">4<span>개</span></div><div class="label">운용 전략 트랙</div></div>
+        <div class="stat-box"><div class="num">A<span>등급</span></div><div class="label">내부 리스크관리 인증</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">SERVICES</div>
+      <h2>필요한 시점에 맞는<br>4가지 투자 서비스</h2>
+      <p>자산 규모와 투자 성향에 따라 다른 방식으로 접근합니다. 처음 상담에서 가장 적합한 트랙을 함께 찾습니다.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <div class="idx">TRACK 01</div>
+        <h3>일임형 자산관리</h3>
+        <p>고객의 투자 성향에 맞춰 국내·해외 주식 포트폴리오를 직접 운용합니다. 분기별 리밸런싱과 리포트를 제공합니다.</p>
+      </div>
+      <div class="svc-card">
+        <div class="idx">TRACK 02</div>
+        <h3>리서치 자문</h3>
+        <p>산업·개별 종목에 대한 심층 리서치를 정기적으로 제공하며, 투자 판단은 고객이 직접 내릴 수 있도록 지원합니다.</p>
+      </div>
+      <div class="svc-card">
+        <div class="idx">TRACK 03</div>
+        <h3>포트폴리오 설계</h3>
+        <p>기존 보유 자산을 진단하고, 목표 수익률과 리스크 허용 범위에 맞춘 자산배분 구조를 새로 설계합니다.</p>
+      </div>
+      <div class="svc-card">
+        <div class="idx">TRACK 04</div>
+        <h3>기관·법인 컨설팅</h3>
+        <p>법인 및 기관 투자자를 위한 운용 전략 수립, 리스크 관리 체계 구축, 정기 성과 리포팅을 지원합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="performance" id="performance">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow light-eyebrow">TRACK RECORD</div>
+      <h2>운용 실적 &amp; 자산배분 현황</h2>
+      <p>과거 수익률은 미래 성과를 보장하지 않으며, 아래 수치는 예시 자료로 실제 계약 시 정식 운용보고서가 제공됩니다.</p>
+    </div>
+    <div class="perf-grid">
+      <div>
+        <table class="perf-table">
+          <thead>
+            <tr><th>연도</th><th>대표 전략 수익률</th><th>벤치마크(KOSPI)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="yr">2025</td><td class="ret up">+14.2%</td><td class="bench">+9.8%</td></tr>
+            <tr><td class="yr">2024</td><td class="ret up">+8.6%</td><td class="bench">+6.1%</td></tr>
+            <tr><td class="yr">2023</td><td class="ret up">+11.9%</td><td class="bench">+10.4%</td></tr>
+            <tr><td class="yr">2022</td><td class="ret" style="color:var(--red)">-4.3%</td><td class="bench">-9.7%</td></tr>
+            <tr><td class="yr">2021</td><td class="ret up">+19.5%</td><td class="bench">+3.6%</td></tr>
+          </tbody>
+        </table>
+        <p class="disclaimer-note">* 상기 수치는 웹사이트 제작을 위한 예시 데이터입니다. 실제 서비스 오픈 전 정식 운용실적으로 교체가 필요합니다.</p>
+      </div>
+      <div class="alloc">
+        <h3>대표 포트폴리오 자산배분 (예시)</h3>
+        <div class="alloc-row">
+          <div class="top"><span>국내 주식</span><span class="pct">38%</span></div>
+          <div class="alloc-bar"><i style="width:38%"></i></div>
+        </div>
+        <div class="alloc-row">
+          <div class="top"><span>해외 주식</span><span class="pct">27%</span></div>
+          <div class="alloc-bar"><i class="gold" style="width:27%"></i></div>
+        </div>
+        <div class="alloc-row">
+          <div class="top"><span>채권 · 현금성 자산</span><span class="pct">22%</span></div>
+          <div class="alloc-bar"><i style="width:22%"></i></div>
+        </div>
+        <div class="alloc-row">
+          <div class="top"><span>대안 투자</span><span class="pct">13%</span></div>
+          <div class="alloc-bar"><i class="gold" style="width:13%"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">CONTACT</div>
+      <h2>투자 상담 신청</h2>
+      <p>간단한 정보를 남겨주시면 담당 매니저가 1~2영업일 내 연락드립니다.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="info-row"><div class="k">주소</div><div class="v">서울특별시 강남구 테헤란로 000, ○○빌딩 00층</div></div>
+        <div class="info-row"><div class="k">전화</div><div class="v">02-000-0000 (평일 09:00–18:00)</div></div>
+        <div class="info-row"><div class="k">이메일</div><div class="v">contact@latitude-am.example</div></div>
+        <div class="info-row"><div class="k">등록</div><div class="v">투자자문업 등록번호 제0000호<br>(금융위원회 등록)</div></div>
+      </div>
+      <form id="contactForm">
+        <div>
+          <label for="name">이름</label>
+          <input id="name" name="name" type="text" placeholder="홍길동" required>
+        </div>
+        <div>
+          <label for="phone">연락처</label>
+          <input id="phone" name="phone" type="tel" placeholder="010-0000-0000" required>
+        </div>
+        <div class="full">
+          <label for="interest">관심 분야</label>
+          <select id="interest" name="interest">
+            <option>일임형 자산관리</option>
+            <option>리서치 자문</option>
+            <option>포트폴리오 설계</option>
+            <option>기관·법인 컨설팅</option>
+            <option>기타 문의</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for="message">문의 내용</label>
+          <textarea id="message" name="message" placeholder="투자 가능 금액, 목표, 궁금한 점 등을 자유롭게 남겨주세요."></textarea>
+        </div>
+        <div class="submit-row">
+          <button type="submit" class="cta-btn">상담 신청 보내기</button>
+          <span class="form-note">제출하신 정보는 상담 목적 외에는 사용되지 않습니다.</span>
+        </div>
+        <div id="formMsg" class="full">감사합니다. 담당 매니저가 곧 연락드리겠습니다.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="logo"><span class="mark"><span>L</span></span>라티튜드 자산운용</div>
+      <div class="foot-links">
+        <a href="#about">회사소개</a>
+        <a href="#services">서비스</a>
+        <a href="#performance">실적·포트폴리오</a>
+        <a href="#contact">상담문의</a>
+      </div>
+    </div>
+    <div class="foot-legal">
+      본 웹사이트에 게시된 수익률, 실적 등의 수치는 데모용 예시 데이터이며 실제 투자 성과가 아닙니다. 투자자문 및 자산운용 서비스는 원금 손실이 발생할 수 있으며, 과거 실적이 미래 수익을 보장하지 않습니다. 실제 서비스 오픈 시 금융 관련 법령(자본시장법 등)에 따른 정식 고지사항, 등록번호, 준법감시 문구가 반영되어야 합니다.<br>
+      © 2026 Latitude Asset Management. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+  // 실시간 시계
+  function updateClock(){
+    const now = new Date();
+    const s = now.toTimeString().slice(0,8);
+    document.getElementById('clock').textContent = s + ' KST';
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  // 티커 데이터 생성 (신호 요소)
+  const tickerData = [
+    ['KOSPI','2,681.44','+1.24%',true],
+    ['KOSDAQ','842.10','-0.38%',false],
+    ['삼성전자','78,900','+0.9%',true],
+    ['SK하이닉스','214,500','+2.1%',true],
+    ['NAVER','198,300','-0.6%',false],
+    ['S&P 500','5,910.2','+0.71%',true],
+    ['NASDAQ','19,240.8','+0.95%',true],
+    ['USD/KRW','1,362.5','-0.12%',false],
+    ['국고채3Y','3.21%','+0.05%p',true],
+    ['WTI 원유','78.4','-1.1%',false],
+    ['금(Gold)','2,384.6','+0.4%',true],
+    ['비트코인','92,410','+3.2%',true]
+  ];
+  const track = document.getElementById('tickerTrack');
+  function buildTicker(){
+    let html = '';
+    for(let r=0;r<2;r++){
+      tickerData.forEach(([name,price,chg,up])=>{
+        html += `<div class="tick-item"><span class="t-name">${name}</span><span>${price}</span><span class="${up?'up':'down'}">${chg}</span></div>`;
+      });
+    }
+    track.innerHTML = html;
+  }
+  buildTicker();
+
+  // 문의폼 제출 (백엔드 없음: 안내만 표시)
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('formMsg').style.display = 'block';
+    this.reset();
+  });
+
+  // 모바일 메뉴 버튼 -> 상담신청 앵커로 스크롤 (간단 처리)
+  document.querySelector('.menu-btn').addEventListener('click', function(){
+    document.querySelector('nav.links').style.display =
+      document.querySelector('nav.links').style.display === 'flex' ? 'none' : 'flex';
+    const nl = document.querySelector('nav.links');
+    nl.style.position='absolute'; nl.style.top='76px'; nl.style.left='0'; nl.style.right='0';
+    nl.style.background='var(--navy-950)'; nl.style.flexDirection='column';
+    nl.style.padding='20px 32px'; nl.style.gap='18px'; nl.style.borderTop='1px solid var(--line)';
+  });
+</script>
+
+</body>
+</html>
